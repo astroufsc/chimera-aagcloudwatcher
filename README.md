@@ -6,10 +6,11 @@ This is a plugin for the [Chimera observatory control system](https://github.com
 
 ![AAG Cloud Watcher](docs/images/img1.png)
 
-Two drivers are provided:
+Three drivers are provided:
 
 - `AAGCloudWatcherCOM`: uses the COM+ methods made available by the AAG Cloud Watcher software on Windows to communicate with the device. Using the Windows software has the advantage of easy calibration access.
 - `AAGCloudWatcherSerial`: talks to the device directly over a serial port (work in progress).
+- `AAGCloudWatcherSLD`: reads the "single line data" file (Boltwood Cloud Sensor II format, `AAG_SLD.dat`) that the AAG software continuously rewrites, over HTTP(S) or from a local path. Works from any machine that can reach the file - no serial port or Windows COM access needed - and reports temperature, humidity, dew point, wind, rain, sky transparency (from the cloud condition) and roof-close/alert safety.
 
 A dump of all COM+ methods accessible for developers can be found in the `docs/` directory and a brief explanation can be found on the Cloud Watcher documentation:
 http://lunatico.es/aagcw/enhelp/scr/Inter-program%20Communications/41-InterprogramCommunicationProtocol.htm
@@ -45,6 +46,30 @@ weatherstations:
       type: AAGCloudWatcherSerial
       device: /dev/ttyS0
 ```
+
+Or, for the single-line-data file driver (URL or local path):
+
+```yaml
+weatherstations:
+    - name: aag
+      type: AAGCloudWatcherSLD
+      url: https://200.131.64.237:8090/img/AAG_SLD.dat
+      verify_ssl: false      # self-signed certificate
+      check_interval: 30     # seconds between reads
+```
+
+Freshness note: the file's embedded clock is not trusted (it may be the
+local time of the Windows PC); instead the driver anchors the measurement
+time to when it first sees a new record, so a frozen file goes stale
+naturally and `is_safe_to_open()` turns false after `max_data_age`
+(default 300 s).
+
+Missing-sensor note: the Boltwood line always carries humidity, wind and
+dew-point fields, even on units without those optional sensors (the AAG
+software then writes constants such as `10` % humidity and `0.0` wind).
+Disable the absent ones with `use_humidity: false`, `use_wind: false`
+and/or `use_dew_point: false` so those readings report NaN ("not
+measured") instead of bogus constants that a safety system might trust.
 
 ## Tested versions
 
