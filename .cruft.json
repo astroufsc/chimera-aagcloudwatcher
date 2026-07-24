@@ -1,0 +1,29 @@
+{
+  "template": "https://github.com/astroufsc/chimera-template",
+  "commit": "0177dff80a2c4e7fcdb67a2f775a1379ba62fb81",
+  "checkout": null,
+  "context": {
+    "cookiecutter": {
+      "project_name": "aagcloudwatcher",
+      "project_slug": "chimera-aagcloudwatcher",
+      "package_name": "chimera_aagcloudwatcher",
+      "__module_name": "aagcloudwatcher",
+      "project_short_description": "Chimera plugin for Lunatico Astronomia AAG Cloud Watcher",
+      "author_name": "William Schoenell",
+      "author_email": "wschoenell@gmail.com",
+      "github_username": "astroufsc",
+      "version": "0.1.0",
+      "license": "GPL-2.0-or-later",
+      "python_version": "3.13",
+      "include_instrument": "yes",
+      "include_controller": "no",
+      "__instrument_class_name": "AagcloudwatcherInstrument",
+      "__controller_class_name": "AagcloudwatcherController",
+      "__instrument_module_name": "aagcloudwatcherinstrument",
+      "__controller_module_name": "aagcloudwatchercontroller",
+      "year": "2015",
+      "_template": "https://github.com/astroufsc/chimera-template"
+    }
+  },
+  "directory": null
+}
